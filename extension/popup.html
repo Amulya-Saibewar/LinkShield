@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>PhishGuard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0b0f14; --card:#0f151c; --muted:#8aa0b2; --text:#e6edf3;
+      --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --chip:#111827;
+      --border:#1f2937; --soft:#111827;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    .wrap{width:380px; padding:14px 14px 12px}
+    .row{display:flex; gap:8px; align-items:center; justify-content:space-between}
+    .muted{color:var(--muted)}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px}
+    .title{font-weight:600; font-size:14px}
+    .url{font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%}
+    .badge{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; font-weight:600; background:var(--soft); border:1px solid var(--border)}
+    .badge.ok{color:var(--ok); border-color: rgba(34,197,94,.35)}
+    .badge.warn{color:var(--warn); border-color: rgba(245,158,11,.35)}
+    .badge.bad{color:var(--bad); border-color: rgba(239,68,68,.35)}
+    .prob{font-variant-numeric: tabular-nums}
+    .btn{background:#111827; border:1px solid var(--border); color:var(--text); padding:8px 10px; border-radius:10px; cursor:pointer}
+    .btn:hover{border-color:#334155}
+    table{width:100%; border-collapse:collapse; margin-top:6px}
+    td{padding:6px 4px; border-bottom:1px solid var(--border); font-size:12px}
+    .k{color:#9ac6ff}
+    .v{color:#f0f0f0}
+    .pill{padding:2px 6px; border-radius:999px; font-size:11px; border:1px solid var(--border); background:#0c1116; color:#9bb1c1}
+    .top{display:flex; align-items:center; justify-content:space-between}
+    /* NEW: explain list styling */
+    .explain{margin:10px 0 0; padding-left:18px; color:var(--muted)}
+    .explain li{margin:4px 0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="title">PhishGuard</div>
+      <div>
+        <button id="btn-rescan" class="btn">Rescan</button>
+        <label class="muted" style="margin-left:8px; font-size:12px;">
+          <input type="checkbox" id="mode-deep" checked /> Deep
+        </label>
+      </div>
+    </div>
+
+    <div id="card" class="card" style="margin-top:10px;">
+      <div class="row">
+        <div class="badge" id="badge">Scanning…</div>
+        <div class="prob" id="prob">–.–%</div>
+      </div>
+      <div class="url" id="url">…</div>
+
+      <details id="details">
+        <summary>Details</summary>
+        <div id="meta" style="margin-top:8px; display:flex; gap:6px;">
+          <span id="cluster-pill" class="pill" style="display:none;"></span>
+          <span id="alert-pill" class="pill" style="display:none;"></span>
+        </div>
+
+        <!-- NEW: short human-friendly “Why?” list from API -->
+        <ul id="explain-list" class="explain"></ul>
+
+        <!-- raw features table (scrollable details) -->
+        <table id="reasons-table"></table>
+      </details>
+    </div>
+
+    <div class="muted" style="margin-top:8px;">
+      Auto-detects active tab. Notifications appear for risky pages.
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

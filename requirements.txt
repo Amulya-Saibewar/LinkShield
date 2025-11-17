@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+python-dotenv
+requests
+beautifulsoup4
+tldextract
+idna
+rapidfuzz
+publicsuffix2
+datasketch
+scikit-learn
+xgboost
+joblib
+pydantic
+dnspython
+shap

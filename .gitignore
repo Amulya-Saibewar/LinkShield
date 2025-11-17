@@ -1,0 +1,110 @@
+# ====================================
+# Python
+# ====================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+env/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# ====================================
+# IDE / Editor files
+# ====================================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ====================================
+# OS generated files
+# ====================================
+.DS_Store
+Thumbs.db
+
+# ====================================
+# Project-specific ignores
+# ====================================
+
+# Data files (keep sample files only)
+data/lexicons/*.txt
+data/lexicons/*.csv
+data/known_templates/*
+
+# Logs
+logs/
+*.log
+
+# Model outputs, checkpoints
+models/
+src/model/storage/
+src/model/*.pt
+src/model/*.bin
+src/model/*.ckpt
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Uploaded files or variable data
+var/
+
+# Local environment config
+.env
+.env.local
+.env.*.local
+
+# ====================================
+# Browser extension build artifacts
+# ====================================
+extension/dist/
+extension/build/
+extension/node_modules/
+
+# Node
+node_modules/
+
+# ====================================
+# HTML / Reports auto-generated
+# ====================================
+meta.html
